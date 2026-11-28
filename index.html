@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,181 +8,588 @@
 
     <title>JOIVI | Joias que revelam sua essência</title>
 
+    <!-- CONEXÃO COM CSS -->
     <link rel="stylesheet" href="style.css">
-    
-  
+
 </head>
 
 <body>
 
-   
-<header class="cabecalho">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
 
-    <!-- Parte superior do cabeçalho -->
-    <div class="topo">
+        <div class="topo">
 
-        <!-- Logo -->
- <div class="logo">
-    <span>JO</span>
-    <img src="img/flor.png" alt="" class="logo-flor">
-    <span>VI</span>
- </div>
+            <!-- LOGO -->
+            <div class="logo">
+                <span>JO</span>
+                <img src="img/flor.png" alt="" class="logo-flor">
+                <span>VI</span>
+            </div>
 
-        <!-- Barra de pesquisa -->
-        <div class="pesquisa">
-            <input type="text" placeholder="O que você está procurando?">
-            <button aria-label="Pesquisar">⌕</button>
+            <!-- BARRA DE PESQUISA -->
+            <div class="pesquisa">
+                <input type="text" placeholder="O que você está procurando?">
+                <button aria-label="Pesquisar">⌕</button>
+            </div>
+
+            <!-- ÍCONES -->
+            <div class="icones">
+
+                <a href="#" aria-label="Favoritos">
+                    <img src="img/favorito.png" alt="Favoritos">
+                </a>
+
+                <a href="#" aria-label="Sacola">
+                    <img src="img/sacola.png" alt="Sacola">
+                </a>
+
+                <a href="#" aria-label="Minha conta">
+                    <img src="img/conta.png" alt="Minha conta">
+                </a>
+
+            </div>
+
         </div>
 
-        <!-- Ícones -->
-        <div class="icones">
+        <!-- MENU DE CATEGORIAS -->
+        <nav class="menu">
 
-            <a href="#" aria-label="Favoritos"><img src="img/favorito.png"></a>
+            <a href="#">Colares</a>
+            <a href="#">Anéis</a>
+            <a href="#">Brincos</a>
+            <a href="#">Kits</a>
+            <a href="#">Promoções</a>
+            <a href="#">Em alta</a>
 
-            <a href="#" aria-label="Sacola"><img src="img/sacola.png"></a>
+        </nav>
 
-            <a href="#" aria-label="Minha conta"><img src="img/conta.png"></a>
+    </header>
+
+
+    <!-- BANNER PRINCIPAL COM VÍDEO -->
+
+    <section class="banner-principal">
+
+        <video class="video-banner"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="img/capa-banner.jpg">
+
+            <source src="videos/banner-joivi.mp4" type="video/mp4">
+
+            Seu navegador não suporta vídeos.
+
+        </video>
+
+    </section>
+
+
+    <!-- BANNER INFERIOR -->
+
+    <section class="banner-inferior">
+
+        <img src="img/banner2.png" alt="Joias que revelam sua essência">
+
+    </section>
+
+
+    <!-- COLEÇÃO DE ANÉIS -->
+
+    <section class="colecao">
+
+        <!-- PRIMEIRA FILEIRA DE PRODUTOS -->
+
+        <div class="produtos-destaque">
+
+            <div class="produto-destaque">
+
+                <img src="img/anel-charlotte.png" alt="Anel Charlotte">
+
+                <h3>Anel Charlotte</h3>
+
+                <p>R$ 65,00</p>
+
+            </div>
+
+
+            <div class="produto-destaque">
+
+                <img src="img/anel-elegante.png" alt="Anel Elegante">
+
+                <h3>Anel Elegante</h3>
+
+                <p>R$ 60,00</p>
+
+            </div>
+
+
+            <div class="produto-destaque">
+
+                <img src="img/anel-imperatriz.png" alt="Anel Imperatriz">
+
+                <h3>Anel Imperatriz</h3>
+
+                <p>R$ 70,00</p>
+
+            </div>
+
+
+            <div class="produto-destaque">
+
+                <img src="img/anel-serena.png" alt="Anel Serena">
+
+                <h3>Anel Serena</h3>
+
+                <p>R$ 61,00</p>
+
+            </div>
 
         </div>
 
-    </div>
 
-    <!-- Menu de categorias -->
-    <nav class="menu">
+        <!-- DIVISOR DECORATIVO -->
 
-        <a href="#">Colares</a>
-        <a href="#">Anéis</a>
-        <a href="#">Brincos</a>
-        <a href="#">Kits</a>
-        <a href="#">Promoções</a>
-        <a href="#">Em alta</a>
+        <div class="divisor">
 
-    </nav>
+            <span></span>
 
+            <div class="flor-divisora">✧</div>
 
-<!-- BANNER -->
+            <span></span>
 
-<section class="banner-principal">
-    <img src="img/banner.png" alt="Joias que revelam sua essência">
-</section>
-
-<!-- BANNER INFERIOR -->
-
- <section class="banner-inferior">
-    <img src="img/banner2.png" alt="Joias que revelam sua essência">
-</section>
-
-<!-- ANEIS -->
-
-
-<section class="colecao">
-
-    <!-- Primeira fileira de produtos -->
-    <div class="produtos-destaque">
-
-        <div class="produto-destaque">
-            <img src="img/anel-charlotte.png" alt="Anel Charlotte">
-            <h3>Anel Charlotte</h3>
-            <p>R$ 65,00</p>
         </div>
 
-        <div class="produto-destaque">
-            <img src="img/anel-elegante.png" alt="Anel Elegante">
-            <h3>Anel Elegante</h3>
-            <p>R$ 60,00</p>
+
+        <!-- SEGUNDA FILEIRA DE PRODUTOS -->
+
+        <div class="produtos-cards">
+
+            <div class="card-produto">
+
+                <img src="img/produto-1.png" alt="Anel de pedra">
+
+                <a href="#">Ver produto <span>→</span></a>
+
+            </div>
+
+
+            <div class="card-produto">
+
+                <img src="img/produto-2.png" alt="Colar com pingente">
+
+                <a href="#">Ver produto <span>→</span></a>
+
+            </div>
+
+
+            <div class="card-produto">
+
+                <img src="img/produto-3.png" alt="Anel delicado">
+
+                <a href="#">Ver produto <span>→</span></a>
+
+            </div>
+
+
+            <div class="card-produto">
+
+                <img src="img/produto-4.png" alt="Brincos">
+
+                <a href="#">Ver produto <span>→</span></a>
+
+            </div>
+
         </div>
 
-        <div class="produto-destaque">
-            <img src="img/anel-imperatriz.png" alt="Anel Imperatriz">
-            <h3>Anel Imperatriz</h3>
-            <p>R$ 70,00</p>
+    </section>
+
+
+    <!-- CARROSSEL -->
+
+    <section class="carrossel">
+
+        <div class="slides">
+
+            <div class="slide ativo">
+
+                <img src="img/banner-1.png" alt="Elegância em cada detalhe">
+
+            </div>
+
+
+            <div class="slide">
+
+                <img src="img/banner-2.png" alt="Joias para todos os momentos">
+
+            </div>
+
+
+            <div class="slide">
+
+                <img src="img/banner-3.png" alt="Realce sua essência">
+
+            </div>
+
+
+            <div class="slide">
+
+                <img src="img/banner-4.png" alt="Joias JOIVI">
+
+            </div>
+
         </div>
 
-        <div class="produto-destaque">
-            <img src="img/anel-serena.png" alt="Anel Serena">
-            <h3>Anel Serena</h3>
-            <p>R$ 61,00</p>
+
+        <!-- SETA ANTERIOR -->
+
+        <button class="seta anterior" onclick="mudarSlide(-1)" aria-label="Imagem anterior">
+
+            &#10094;
+
+        </button>
+
+
+        <!-- PRÓXIMA SETA -->
+
+        <button class="seta proximo" onclick="mudarSlide(1)" aria-label="Próxima imagem">
+
+            &#10095;
+
+        </button>
+
+
+        <!-- INDICADORES -->
+
+        <div class="indicadores">
+
+            <span class="ponto ativo" onclick="irParaSlide(0)"></span>
+
+            <span class="ponto" onclick="irParaSlide(1)"></span>
+
+            <span class="ponto" onclick="irParaSlide(2)"></span>
+
+            <span class="ponto" onclick="irParaSlide(3)"></span>
+
         </div>
 
-    </div>
+    </section>
 
-    <!-- Divisor decorativo -->
-    <div class="divisor">
-        <span></span>
-        <div class="flor-divisora">✧</div>
-        <span></span>
-    </div>
 
-    <!-- Segunda fileira de produtos -->
-    <div class="produtos-cards">
+    <!-- FOTOS INTERLIGADAS -->
 
-        <div class="card-produto">
-            <img src="img/produto-1.png" alt="Anel de pedra">
-            <a href="#">Ver produto <span>→</span></a>
+    <section class="editorial-showcase">
+
+        <section class="row">
+
+            <div class="text-block">
+
+                <p>
+
+                    Se der medo, vá com medo mesmo.
+                    <br>
+                    Mas nunca sem <a href="#acessorios">acessórios</a>.
+
+                </p>
+
+            </div>
+
+
+            <div class="media-block">
+
+                <img src="img/colar.png" alt="Brinco prateado torcido na orelha">
+
+            </div>
+
+        </section>
+
+
+        <section class="row">
+
+            <div class="media-block">
+
+                <img src="img/anel-azul.png" alt="Anéis prateados na mão">
+
+            </div>
+
+
+            <div class="text-block">
+
+                <p>
+
+                    Comece o dia arrasando na escolha dos seus
+                    <a href="#acessorios">acessórios</a>!
+                    Do básico ao especial, sempre com Joivi.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- COMENTÁRIOS -->
+
+    <section class="comentarios" id="comentarios">
+
+        <div class="comentarios-caixa">
+
+
+            <!-- CARROSSEL DE COMENTÁRIOS -->
+
+            <div class="comentarios-carrossel">
+
+                <div class="comentarios-janela">
+
+                    <div class="comentarios-lista" id="lista-comentarios">
+
+
+                        <div class="comentario-card">
+
+                            <div class="comentario-estrelas">★★★★★</div>
+
+                            <p class="comentario-texto">
+
+                                Os acessórios são muito lindos!
+                                Uma coisa que me encantou foi a facilidade para comprar, site excelente.
+
+                            </p>
+
+                            <div class="comentario-autor">
+
+                                <div class="comentario-avatar">A</div>
+
+                                <span class="comentario-nome">Ana Pereira</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="comentario-card">
+
+                            <div class="comentario-estrelas">★★★★★</div>
+
+                            <p class="comentario-texto">
+
+                                Comprei para a minha namorada, ela gostou bastante.
+                                Irei comprar mais vezes.
+
+                            </p>
+
+                            <div class="comentario-autor">
+
+                                <div class="comentario-avatar">F</div>
+
+                                <span class="comentario-nome">Felipe Moreira</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="comentario-card">
+
+                            <div class="comentario-estrelas">★★★★★</div>
+
+                            <p class="comentario-texto">
+
+                                Comprei dois anéis, uso todo dia e segue brilhando.
+                                Muito feliz com a minha compra!
+
+                            </p>
+
+                            <div class="comentario-autor">
+
+                                <div class="comentario-avatar">F</div>
+
+                                <span class="comentario-nome">Fernanda Dias</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="comentario-card">
+
+                            <div class="comentario-estrelas">★★★★★</div>
+
+                            <p class="comentario-texto">
+
+                                Atendimento rápido e a entrega chegou antes do prazo.
+                                A joia é linda, super recomendo!
+
+                            </p>
+
+                            <div class="comentario-autor">
+
+                                <div class="comentario-avatar">C</div>
+
+                                <span class="comentario-nome">Camila Souza</span>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORMULÁRIO PARA O VISITANTE COMENTAR -->
+
+            <form class="comentarios-form" id="form-comentario" novalidate>
+
+                <h3>Deixe o seu comentário</h3>
+
+
+                <div class="campo">
+
+                    <label for="comentario-email">Seu e-mail</label>
+
+                    <input
+                        type="email"
+                        id="comentario-email"
+                        maxlength="100"
+                        autocomplete="email">
+
+                </div>
+
+
+                <fieldset class="campo campo-nota">
+
+                    <legend>Sua nota</legend>
+
+                    <div class="nota-estrelas">
+
+                        <input type="radio" name="nota" id="nota-5" value="5">
+                        <label for="nota-5" title="5 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-4" value="4">
+                        <label for="nota-4" title="4 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-3" value="3">
+                        <label for="nota-3" title="3 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-2" value="2">
+                        <label for="nota-2" title="2 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-1" value="1">
+                        <label for="nota-1" title="1 estrela">★</label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <div class="campo">
+
+                    <label for="comentario-texto">Seu comentário</label>
+
+                    <textarea id="comentario-texto" maxlength="200"></textarea>
+
+                    <span class="contador" id="comentario-contador">0/200</span>
+
+                </div>
+
+
+                <div class="form-rodape">
+
+                    <button type="submit">Enviar comentário</button>
+
+                    <span
+                        class="form-mensagem"
+                        id="form-mensagem"
+                        role="status"
+                        aria-live="polite">
+                    </span>
+
+                </div>
+
+            </form>
+
         </div>
 
-        <div class="card-produto">
-            <img src="img/produto-2.png" alt="Colar com pingente">
-            <a href="#">Ver produto <span>→</span></a>
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <div class="rodape-colunas">
+
+                <div class="rodape-coluna">
+
+                    <h4>Contato</h4>
+
+                    <a href="tel:+5511982820847">11 98282-0847</a>
+
+                </div>
+
+
+                <div class="rodape-coluna">
+
+                    <h4>Mídias sociais</h4>
+
+                    <a
+                        href="https://www.instagram.com/use.joivi?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw=="
+                        target="_blank"
+                        rel="noopener"
+                        class="rodape-social">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+
+                            <circle cx="12" cy="12" r="4"></circle>
+
+                            <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"></circle>
+
+                        </svg>
+
+                        <span>Instagram</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGO DO RODAPÉ -->
+
+            <div class="rodape-logo">JOIVI</div>
+
+            <div></div>
+
         </div>
 
-        <div class="card-produto">
-            <img src="img/produto-3.png" alt="Anel delicado">
-            <a href="#">Ver produto <span>→</span></a>
-        </div>
-
-        <div class="card-produto">
-            <img src="img/produto-4.png" alt="Brincos">
-            <a href="#">Ver produto <span>→</span></a>
-        </div>
-
-    </div>
-
-</section>
+    </footer>
 
 
-  <!-- CARROSSEL -->
+    <!-- CONEXÃO COM JAVASCRIPT -->
 
+    <script src="script.js"></script>
 
-<section class="carrossel">
-
-    <div class="slides">
-
-        <div class="slide ativo">
-            <img src="img/banner-1.png" alt="Elegância em cada detalhe">
-        </div>
-
-        <div class="slide">
-            <img src="img/banner-1.png" alt="Joias para todos os momentos">
-        </div>
-
-        <div class="slide">
-            <img src="img/banner-1.png" alt="Realce sua essência">
-        </div>
-
-    </div>
-
-    <!-- Setas -->
-    <button class="seta anterior" onclick="mudarSlide(-1)">
-        &#10094;
-    </button>
-
-    <button class="seta proximo" onclick="mudarSlide(1)">
-        &#10095;
-    </button>
-
-    <!-- Indicadores -->
-    <div class="indicadores">
-        <span class="ponto ativo" onclick="irParaSlide(0)"></span>
-        <span class="ponto" onclick="irParaSlide(1)"></span>
-        <span class="ponto" onclick="irParaSlide(2)"></span>
-    </div>
-
-</section>
-
-
-<script src="script.js"></script>
+    <script src="comentarios.js"></script>
 
 </body>
 
-</header>
+</html>
