@@ -10,11 +10,16 @@
     box-sizing: border-box;
 }
 
+/* Rolagem suave ao clicar nos links do menu (#aneis, #comentarios...) */
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     font-family: Arial, sans-serif;
     background-color: #FFFFFF;
     color: #294F91;
+    line-height: 1.5;
 }
 
 /* CABEÇALHO */
@@ -111,14 +116,29 @@ main p {
 
 .icones {
     display: flex;
-    align-items: center;
     gap: 20px;
+    align-items: center;
 }
 
 .icones a {
     color: #294F91;
     text-decoration: none;
     font-size: 25px;
+    display: inline-flex;
+    padding: 8px;
+    border-radius: 50%;
+    transition: color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.icones a:hover {
+    color: #1a2f52;
+    background: rgba(44, 74, 124, 0.1);
+    transform: scale(1.1);
+}
+
+.icones a:focus-visible {
+    outline: 2px solid #2c4a7c;
+    outline-offset: 2px;
 }
 
 /* MENU */
@@ -136,8 +156,9 @@ main p {
     font-family: Georgia, serif;
     font-size: 20px;
     text-decoration: none;
+    white-space: nowrap;
     transition: 0.3s;
-    
+
 }
 
 .menu a:hover {
@@ -153,7 +174,8 @@ main p {
     font-family: Georgia, serif;
     font-size: 50px;
     color: #294F91;
-   
+    text-decoration: none;   /* a logo agora é um link */
+
 }
 
 .logo-flor {
@@ -168,9 +190,10 @@ main p {
 /* BANNER PRINCIPAL COM VÍDEO */
 
 .banner-principal {
-    width: 95%;
+    width: 100%;
+    max-width: 1900px;
     height: 600px;
-    margin: 25px auto;
+    margin: 40px auto 0;
     position: relative;
     overflow: hidden;
     border-radius: 15px;
@@ -197,6 +220,14 @@ main p {
     object-fit: cover;
     object-position: center;
     display: block;
+}
+
+.banner-principal img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 4px;
 }
 
 /* CELULAR */
@@ -345,19 +376,6 @@ main p {
   --link-hover: #4f76b5;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --radius: 14px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: var(--font-serif);
-  line-height: 1.5;
 }
 
 .editorial-showcase {
@@ -527,203 +545,6 @@ body {
 }
 
 
-
-
-
-
-/*=============================================
- RESETE BASICO, DEIXA O LAYOUT MAIS PREVISIVEL
- ==============================================*/
-
-/* CONFIGURAÇÕES GERAIS */
-
-
-
-body {
-    font-family: Arial, sans-serif;
-    background-color: #FFFFFF;
-    color: #294F91;
-}
-
-/* CABEÇALHO */
-
-header {
-    background-color: #FFFFFF;
-    padding: 25px 50px;
-    border-bottom: 1px solid #E5E5E5;
-}
-
-header h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    color: #294F91;
-}
-
-/* CONTEÚDO PRINCIPAL */
-
-main {
-    padding: 100px 50px;
-    text-align: center;
-    background-color: #F0F5FC;
-}
-
-main h2 {
-    font-family: Georgia, serif;
-    font-size: 36px;
-    margin-bottom: 15px;
-}
-
-main p {
-    font-size: 16px;
-    color: #52647D;
-}
-
-
-/* CABEÇALHO */
-
-.cabecalho {
-    width: 100%;
-    background-color: #FFFFFF;
-    padding: 18px 5%;
-    border-bottom: 1px solid #E8E8E8;
-}
-
-/* PARTE SUPERIOR */
-
-.topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-}
-
-/* LOGO */
-
-.logo span {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    color: #294F91;
-    letter-spacing: 1px;
-}
-
-/* BARRA DE PESQUISA */
-
-.pesquisa {
-    display: flex;
-    align-items: center;
-    width: 40%;
-    height: 40px;
-    background-color: #EAF0FA;
-    border-radius: 30px;
-    padding: 0 15px;
-}
-
-.pesquisa input {
-    flex: 1;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 13px;
-    color: #294F91;
-}
-
-.pesquisa button {
-    border: none;
-    background: transparent;
-    color: #294F91;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* ÍCONES */
-
-.icones {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.icones a {
-    color: #294F91;
-    text-decoration: none;
-    font-size: 25px;
-}
-
-/* MENU */
-
-.menu {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    margin-top: 20px;
-}
-
-.menu a {
-    color: #294F91;
-    font-family: Georgia, serif;
-    font-size: 20px;
-    text-decoration: none;
-    transition: 0.3s;
-    
-}
-
-.menu a:hover {
-    color: #A9C6E8;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    width: fit-content;
-    font-family: Georgia, serif;
-    font-size: 50px;
-    color: #294F91;
-   
-}
-
-.logo-flor {
-    width: 40px;
-    height: 70px;
-    object-fit: contain;
-    margin: 0 -15px;
-    transform: translateY(-5px);
-}
-
-/* BANNER */
-
-.banner-principal {
-    width: 100%;
-    max-width: 1900px;
-    margin: 40px auto 0;
-}
-
-.banner-principal img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-/* BANNER INFERIOR */
-
-.banner-inferior {
-    width: 100%;
-    max-width: 1700px;
-    margin: 120px auto 0;
-}
-
-.banner-inferior img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
 /* ANEL SUPERIOR */
 
 .aneis-superior {
@@ -741,7 +562,7 @@ main p {
 }
 
 
-/* ===== COMENTÁRIOS (versão compacta e elegante) ===== */
+/* ===== COMENTÁRIOS ===== */
 
 .comentarios {
     width: 100%;
@@ -775,9 +596,6 @@ main p {
     pointer-events: none;
     user-select: none;
 }
-
-.comentarios-flores.esquerda { left: 0; }
-.comentarios-flores.direita  { right: 0; }
 
 .comentarios-titulo {
     position: relative;
@@ -926,7 +744,12 @@ main p {
     overflow-wrap: anywhere;
 }
 
-/* Formulário (nome e nota lado a lado para ocupar menos altura) */
+/* Formulário  */
+
+.comentarios-caixa {
+    background: linear-gradient(135deg, #061d39, #061d39);
+}
+
 .comentarios-form {
     position: relative;
     z-index: 1;
@@ -936,7 +759,7 @@ main p {
     align-items: end;
     margin-top: 28px;
     padding: 14px 16px;
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 11, 53, 0.777);
     border-radius: 16px;
 }
 
@@ -945,7 +768,7 @@ main p {
     margin: 0;
     font-size: 17px;
     font-weight: 500;
-    color: #1b4373;
+    color: #ffffff;
 }
 
 .comentarios-form > div:nth-of-type(2),
@@ -962,10 +785,12 @@ main p {
 .campo legend {
     padding: 0;
     font-size: 13px;
-    color: #0e2240;
+    color: #ffffff;
 }
 
+
 .campo input[type="text"],
+.campo input[type="email"],
 .campo textarea {
     width: 100%;
     padding: 6px 10px;
@@ -973,7 +798,7 @@ main p {
     font-size: 13.5px;
     color: #0e2240;
     background: #ffffff;
-    border: 1px solid #b4c5d9;
+    border: 1px solid #112e4f;
     border-radius: 9px;
 }
 
@@ -984,14 +809,14 @@ main p {
 
 .campo input:focus,
 .campo textarea:focus {
-    outline: 2px solid #1b4373;
+    outline: 2px solid #c1cedd;
     outline-offset: 1px;
 }
 
 .contador {
     justify-self: end;
     font-size: 11px;
-    color: #4b6384;
+    color: #ffffff;
 }
 
 /* Nota em estrelas */
@@ -1017,7 +842,7 @@ main p {
 .nota-estrelas label {
     font-size: 22px;
     line-height: 1.1;
-    color: #b4c5d9;
+    color: #536e8a;
     cursor: pointer;
     transition: color 0.15s ease;
 }
@@ -1046,7 +871,7 @@ main p {
     font-family: inherit;
     font-size: 14px;
     color: #ffffff;
-    background: #1b4373;
+    background: #4273ab;
     border: 0;
     border-radius: 999px;
     cursor: pointer;
@@ -1060,7 +885,7 @@ main p {
 .form-mensagem {
     min-height: 1.2em;
     font-size: 13px;
-    color: #1b4373;
+    color: #021327;
 }
 
 .form-mensagem.erro {
@@ -1202,5 +1027,3 @@ main p {
         order: -1;
     }
 }
-
-
