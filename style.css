@@ -186,18 +186,178 @@ main p {
     transform: translateY(-5px);
 }
 
+/* =========================================
+   RESPONSIVIDADE DO CABEÇALHO
+========================================= */
+
+/* TABLETS */
+@media (max-width: 1024px) {
+
+    header {
+        padding: 20px 30px;
+    }
+
+    .cabecalho {
+        padding: 18px 3%;
+    }
+
+    .topo {
+        gap: 20px;
+    }
+
+    .pesquisa {
+        width: 35%;
+    }
+
+    .menu {
+        gap: 20px;
+    }
+
+    .menu a {
+        font-size: 17px;
+    }
+
+    .logo {
+        font-size: 42px;
+    }
+
+    .logo span {
+        font-size: 28px;
+    }
+
+    .logo-flor {
+        width: 35px;
+        height: 60px;
+    }
+
+    .icones {
+        gap: 12px;
+    }
+
+    .icones a {
+        font-size: 22px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px 20px;
+    }
+
+    .cabecalho {
+        padding: 15px 4%;
+    }
+
+    .topo {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 35px;
+    }
+
+    .logo span {
+        font-size: 25px;
+    }
+
+    .logo-flor {
+        width: 30px;
+        height: 50px;
+        margin: 0 -11px;
+    }
+
+    .pesquisa {
+        order: 3;
+        width: 100%;
+        height: 38px;
+    }
+
+    .icones {
+        gap: 8px;
+    }
+
+    .icones a {
+        font-size: 21px;
+        padding: 5px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin-top: 15px;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+
+    main {
+        padding: 60px 20px;
+    }
+
+    main h2 {
+        font-size: 27px;
+    }
+
+    main p {
+        font-size: 14px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .logo span {
+        font-size: 22px;
+    }
+
+    .logo-flor {
+        width: 27px;
+        height: 45px;
+    }
+
+    .icones {
+        gap: 4px;
+    }
+
+    .icones a {
+        font-size: 19px;
+    }
+
+    .menu {
+        gap: 10px 14px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    main h2 {
+        font-size: 24px;
+    }
+}
+
 
 /* BANNER PRINCIPAL COM VÍDEO */
 
 .banner-principal {
-    width: 100%;
-    max-width: 1900px;
+    width: 90%;
+    max-width: 1700px;
     height: 600px;
     margin: 40px auto 0;
     position: relative;
     overflow: hidden;
     border-radius: 15px;
 }
+
 
 /* VÍDEO */
 
@@ -210,27 +370,9 @@ main p {
     left: 0;
 }
 
-.video-banner {
-    filter: brightness(1.05) contrast(1.05);
-}
 
-.video-banner {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
 
-.banner-principal img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-/* CELULAR */
+/* RESPONSIVIDADE DO BANNER PRINCIPAL*/
 
 @media (max-width: 768px) {
 
@@ -303,6 +445,41 @@ main p {
     margin-top: 3px;
 }
 
+/* RESPONSIVIDADE DOS PRODUTOS */
+
+/* Tablets e telas menores */
+@media (max-width: 1024px) {
+    .produtos-destaque {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .produtos-destaque {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .produto-destaque h3 {
+        font-size: 12px;
+    }
+
+    .produto-destaque p {
+        font-size: 11px;
+    }
+}
+
+/* Celulares muito pequenos */
+@media (max-width: 380px) {
+    .produtos-destaque {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
 /* DIVISOR DECORATIVO */
 
 .divisor {
@@ -325,7 +502,7 @@ main p {
     font-size: 35px;
 }
 
-/* SEGUNDA FILEIRA */
+/* SEGUNDA FILEIRA DE PRODUTOS*/
 
 .produtos-cards {
     display: grid;
@@ -365,6 +542,135 @@ main p {
 
 .card-produto a:hover {
     color: #A9C6E8;
+}
+
+
+/* RESPONSIVIDADE DOS CARDS DE PRODUTOS */
+
+/* Tablets e telas menores */
+@media (max-width: 1024px) {
+    .produtos-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .produtos-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .card-produto {
+        height: 190px;
+        padding: 8px;
+    }
+
+    .card-produto img {
+        height: 130px;
+    }
+
+    .card-produto a {
+        font-size: 12px;
+    }
+
+    .card-produto a span {
+        font-size: 15px;
+    }
+}
+
+/* Celulares muito pequenos */
+@media (max-width: 380px) {
+    .produtos-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card-produto {
+        height: 220px;
+    }
+
+    .card-produto img {
+        height: 155px;
+    }
+}
+
+/*CARROSEL DE IMAGENS*/
+
+.carrossel {
+    width: 95%;
+    max-width: 1200px;
+    height: 400px;
+    margin: 90px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.slide.ativo {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/*RESPONSIVIDADE DO CARROSEL/*
+
+/* =========================================
+   RESPONSIVIDADE DO CARROSSEL
+========================================= */
+
+/* TABLETS */
+@media (max-width: 1024px) {
+    .carrossel {
+        width: 94%;
+        height: 320px;
+        margin: 65px auto;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .carrossel {
+        width: 94%;
+        height: 220px;
+        margin: 40px auto;
+        border-radius: 10px;
+    }
+
+    .slide img {
+        object-position: center;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+    .carrossel {
+        width: 96%;
+        height: 180px;
+        margin: 30px auto;
+        border-radius: 8px;
+    }
 }
 
 /* FOTOS CONECTADAS */
@@ -437,6 +743,8 @@ main p {
   object-fit: cover;
 }
 
+/*RESPONSIVIDADE DE FOTOS CONECTADAS*/
+
 @media (max-width: 720px) {
   .editorial-showcase {
     padding: 32px 20px;
@@ -457,43 +765,6 @@ main p {
   }
 }
 
-
-/* CARROSSEL */
-
-.carrossel {
-    width: 95%;
-    max-width: 1200px;
-    height: 400px;
-    margin: 90px auto;
-    position: relative;
-    overflow: hidden;
-    border-radius: 15px;
-}
-
-.slides {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.slide {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    opacity: 0;
-    transition: opacity 0.7s ease;
-}
-
-.slide.ativo {
-    opacity: 1;
-}
-
-.slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
 
 /* SETAS */
 
