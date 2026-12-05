@@ -5,12 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JOIVI | Joias que revelam sua essência</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO FIXO (ACOMPANHA A ROLAGEM) -->
+    
     <header class="cabecalho">
         <div class="topo">
             <a href="#" class="logo">
@@ -261,8 +267,8 @@
 <section class="secao-avaliacoes">
 
     <div class="avaliacoes-titulo">
-        <h2>O que nossos clientes dizem</h2>
-        <p>★ 4,9 · 7 avaliações</p>
+        <h2>O que nossos clientes dizem:</h2>
+        <p id="avaliacoesResumo">★ 4,9 · 7 avaliações</p>
     </div>
 
     <!-- CARROSSEL DE COMENTÁRIOS -->
@@ -332,124 +338,210 @@
     <div class="avaliacoes-paginacao" id="avaliacoesPaginacao"></div>
 
 
-    <!-- FORMULÁRIO -->
-    <div class="formulario-avaliacao">
+        <!-- FORMULÁRIO DE COMENTÁRIOS -->
 
-        <h3>Deixe sua avaliação</h3>
-        <p class="formulario-descricao">
-            Conte como foi a sua experiência com a Joivi. Seu e-mail não será publicado.
-        </p>
+        <form class="comentarios-form" id="form-comentario" novalidate>
 
-        <form id="formAvaliacao">
 
-            <div class="formulario-campos">
+            <div class="form-lateral">
 
-                <div class="campo-avaliacao">
-                    <label for="nomeAvaliacao">Seu nome</label>
+                <span class="rotulo">Sua opinião importa.</span>
+
+                <h3>Deixe sua avaliação:</h3>
+
+                <p class="form-ajuda">Conte como foi a sua experiência com a Joivi!</p>
+
+                <ul class="form-vantagens">
+                    <li>Leva menos de um minuto...</li>
+                    <li>Sua nota entra na média das avaliações!</li>
+                </ul>
+
+            </div>
+
+
+
+            <div class="form-campos">
+
+                <div class="campo">
+
+                    <label for="comentario-nome">Seu nome</label>
+
                     <input
                         type="text"
-                        id="nomeAvaliacao"
+                        id="comentario-nome"
+                        maxlength="40"
                         placeholder="Como quer ser chamado(a)"
-                        required
-                    >
+                        autocomplete="name"
+                        required>
+
                 </div>
 
-                <div class="campo-avaliacao">
-                    <label for="emailAvaliacao">Seu e-mail</label>
+
+                <div class="campo">
+
+                    <label for="comentario-email">Seu e-mail</label>
+
                     <input
                         type="email"
-                        id="emailAvaliacao"
+                        id="comentario-email"
+                        maxlength="100"
                         placeholder="voce@email.com"
-                        required
-                    >
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <fieldset class="campo campo-nota campo-largo">
+
+                    <legend>Sua nota</legend>
+
+                    <div class="nota-estrelas">
+
+                        <input type="radio" name="nota" id="nota-5" value="5">
+                        <label for="nota-5" title="5 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-4" value="4">
+                        <label for="nota-4" title="4 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-3" value="3">
+                        <label for="nota-3" title="3 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-2" value="2">
+                        <label for="nota-2" title="2 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota-1" value="1">
+                        <label for="nota-1" title="1 estrela">★</label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <div class="campo campo-largo">
+
+                    <label for="comentario-texto">Seu comentário</label>
+
+                    <textarea
+                        id="comentario-texto"
+                        maxlength="200"
+                        placeholder="Conte o que você achou das joias, do atendimento e da entrega"
+                        required></textarea>
+
+                    <span class="contador" id="comentario-contador">0/200</span>
+
+                </div>
+
+
+                <div class="form-rodape">
+
+                    <button type="submit">Enviar comentário</button>
+
+                    <span
+                        class="form-mensagem"
+                        id="form-mensagem"
+                        role="status"
+                        aria-live="polite">
+                    </span>
+
                 </div>
 
             </div>
-
-            <div class="campo-avaliacao campo-nota">
-                <label>Sua nota</label>
-
-                <div class="selecao-estrelas" id="selecaoEstrelas">
-                    <button type="button" data-nota="1">★</button>
-                    <button type="button" data-nota="2">★</button>
-                    <button type="button" data-nota="3">★</button>
-                    <button type="button" data-nota="4">★</button>
-                    <button type="button" data-nota="5">★</button>
-                </div>
-            </div>
-
-            <div class="campo-avaliacao">
-                <label for="textoAvaliacao">Seu comentário</label>
-
-                <textarea
-                    id="textoAvaliacao"
-                    maxlength="200"
-                    placeholder="Conte o que você achou das joias, do atendimento e da entrega"
-                    required
-                ></textarea>
-
-                <span class="contador-caracteres">
-                    <span id="contadorAvaliacao">0</span>/200
-                </span>
-            </div>
-
-            <button type="submit" class="botao-avaliacao">
-                Enviar comentário
-            </button>
-
-            <p id="mensagemAvaliacao"></p>
 
         </form>
 
-    </div>
-
-</section>
+    </section>
 
 
-    <!-- RODAPÉ -->
-    <footer class="rodape" id="secao-kits">
-        <div class="rodape-conteudo">
-            <div class="rodape-colunas">
-                <div class="rodape-coluna">
-                    <h4>Mídias sociais</h4>
-                    <a href="https://www.instagram.com/use.joivi" target="_blank" rel="noopener" class="rodape-social">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"></circle>
-                        </svg>
-                        <span>Instagram</span>
-                    </a>
-                </div>
+    
+<!-- RODAPÉ -->
+<footer class="rodape" id="secao-kits">
 
-                <div class="rodape-coluna">
-                    <h4>Contato</h4>
-                    <a href="tel:+5511982820847">11 98282-0847</a>
-                </div>
-            </div>
+    <div class="rodape-conteudo">
 
-            <div class="rodape-logo">
+        <!-- CATEGORIAS -->
+        <div class="rodape-coluna">
+            <h4>Categorias</h4>
+            <a href="#colares">Colares</a>
+            <a href="#aneis">Anéis</a>
+            <a href="#brincos">Brincos</a>
+            <a href="#secao-kits">Kits</a>
+            <a href="#promocoes">Promoções</a>
+            <a href="#em-alta">Em alta</a>
+        </div>
+
+        <!-- AJUDA -->
+        <div class="rodape-coluna">
+            <h4>Ajuda</h4>
+            <a href="#">Trocas e devoluções</a>
+            <a href="#">Prazos e frete</a>
+            <a href="#">Cuidados com a prata</a>
+        </div>
+
+        <!-- LOGO -->
+        <div class="rodape-logo">
+            <a href="#" class="logo">
                 <span>JO</span>
-                <img src="img/flor.png" alt="" class="rodape-flor">
+                <img src="img/flor.png" alt="" class="logo-flor">
                 <span>VI</span>
-            </div>
+            </a>
+        </div>
 
-            <div class="rodape-categorias">
-                <h4>Categorias</h4>
-                <div class="rodape-categorias-grid">
-                    <a href="#colares">Colar</a>
-                    <a href="#secao-kits">Kits</a>
-                    <a href="#aneis">Anéis</a>
-                    <a href="#promocoes">Promoções</a>
-                    <a href="#brincos">Brincos</a>
-                    <a href="#em-alta">Em alta</a>
-                </div>
+        <!-- CONTATO -->
+        <div class="rodape-coluna">
+            <h4>Contato</h4>
+
+            <a href="https://wa.me/5511963981240" target="_blank" rel="noopener">
+                WhatsApp: 11 96398-1240
+            </a>
+
+            <a href="mailto:joivi@gmail.com">joivi@gmail.com</a>
+
+            <a href="https://www.instagram.com/use.joivi/"
+               target="_blank"
+               rel="noopener"
+               class="rodape-social">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.2" cy="6.8" r="0.8"
+                            fill="currentColor" stroke="none"></circle>
+                </svg>
+
+                <span>Instagram</span>
+            </a>
+        </div>
+
+        <!-- PAGAMENTOS -->
+        <div class="rodape-coluna">
+            <h4>Pagamentos</h4>
+
+            <div class="rodape-pagamento">
+                <span class="rodape-selo">Pix</span>
+                <span class="rodape-selo">Cartão de crédito</span>
             </div>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
-    <script src="comentarios.js"></script>
+    </div>
+
+    <!-- INFORMAÇÕES INFERIORES -->
+    <div class="rodape-base">
+        <p>© 2026 Joivi.</p>
+        <p>SÃO PAULO - SP</p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
 </body>
-
 </html>
+
+</body>

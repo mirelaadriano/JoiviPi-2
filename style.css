@@ -1,3 +1,9 @@
+/* FONTES USADAS NO FORMULÁRIO E NO RODAPÉ (troque aqui para mudar nos dois) */
+:root {
+    --fonte-elegante: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --fonte-texto: Verdana, Geneva, sans-serif;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -707,138 +713,294 @@ body {
     background-color: #294F91;
 }
 
-/* FORMULÁRIO */
+/* ===== FORMULÁRIO DE AVALIAÇÃO (painel colorido + campos) ===== */
 
-.formulario-avaliacao {
-    width: 100%;
-    max-width: 650px;
-    margin: 0 auto;
-    padding: 25px 30px;
-    border: 1px solid #dce5f0;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(41, 79, 145, 0.09);
-    background-color: #ffffff;
+.comentarios-form,
+.comentarios-form *,
+.comentarios-form *::before,
+.comentarios-form *::after {
+    box-sizing: border-box;
 }
 
-.formulario-avaliacao h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 25px;
-    font-weight: 500;
-    color: #294F91;
-    margin-bottom: 5px;
+.comentarios-form {
+    font-family: var(--fonte-texto);
+    color: #08223D;
 }
 
-.formulario-descricao {
-    color: #69798c;
-    font-size: 12px;
-    margin-bottom: 22px;
+.comentarios-form input,
+.comentarios-form textarea,
+.comentarios-form button {
+    font-family: inherit;
 }
 
-.formulario-campos {
+/* ----- BLOCO 2: FORMULÁRIO (separado do carrossel) ----- */
+
+.comentarios-form {
+    max-width: 980px;
+    margin: 40px auto 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: 320px minmax(0, 1fr);
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #D5E0F0;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(8, 34, 61, 0.10);
 }
 
-.campo-avaliacao {
+/* painel colorido do lado esquerdo */
+.form-lateral {
     display: flex;
     flex-direction: column;
-    margin-bottom: 15px;
+    justify-content: center;
+    gap: 14px;
+    padding: 36px 30px;
+    color: #FFFFFF;
+    background: linear-gradient(160deg, #08223D 0%, #294F91 100%);
 }
 
-.campo-avaliacao label {
-    color: #26384d;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 7px;
+.form-lateral .rotulo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #A9C6E8;
 }
 
-.campo-avaliacao input,
-.campo-avaliacao textarea {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd8e6;
-    border-radius: 8px;
-    outline: none;
-    color: #26384d;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    transition: 0.3s;
+.comentarios-form h3 {
+    margin: 0;
+    font-family: var(--fonte-elegante);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #FFFFFF;
 }
 
-.campo-avaliacao input:focus,
-.campo-avaliacao textarea:focus {
-    border-color: #294F91;
-    box-shadow: 0 0 0 2px rgba(41, 79, 145, 0.08);
+.form-ajuda {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
 }
 
-.campo-avaliacao input::placeholder,
-.campo-avaliacao textarea::placeholder {
-    color: #a1adba;
-}
-
-.campo-avaliacao textarea {
-    height: 100px;
-    resize: vertical;
-}
-
-/* ESTRELAS DO FORMULÁRIO */
-
-.selecao-estrelas {
-    display: flex;
-    gap: 3px;
-}
-
-.selecao-estrelas button {
-    border: none;
-    background: none;
-    color: #cbd5e1;
-    font-size: 25px;
-    cursor: pointer;
+.form-vantagens {
+    list-style: none;
+    margin: 8px 0 0;
     padding: 0;
-    transition: 0.2s;
-}
-
-.selecao-estrelas button.selecionada {
-    color: #d5a642;
-}
-
-.selecao-estrelas button:hover {
-    transform: scale(1.15);
-}
-
-/* CONTADOR */
-
-.contador-caracteres {
-    text-align: right;
-    color: #718096;
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-/* BOTÃO ENVIAR */
-
-.botao-avaliacao {
-    background-color: #294F91;
-    color: #ffffff;
-    border: none;
-    border-radius: 30px;
-    padding: 12px 25px;
+    display: grid;
+    gap: 10px;
     font-size: 12px;
+}
+
+.form-vantagens li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-vantagens li::before {
+    content: "✓";
+    font-weight: 700;
+    color: #A9C6E8;
+}
+
+/* campos do lado direito */
+.form-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+    align-content: start;
+    padding: 32px;
+}
+
+.campo {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    min-width: 0;
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+.campo label,
+.campo legend {
+    padding: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #08223D;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #08223D;
+    background: #FFFFFF;
+    border: 1px solid #B9CBDF;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #8A99AE;
+}
+
+.campo textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #294F91;
+    box-shadow: 0 0 0 3px rgba(41, 79, 145, 0.18);
+}
+
+.campo input[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] {
+    border-color: #A3342B;
+}
+
+.contador {
+    justify-self: end;
+    font-size: 11px;
+    color: #52647D;
+}
+
+.contador.limite {
+    color: #A3342B;
+}
+
+/* Nota em estrelas */
+
+.campo-nota {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.campo-nota.invalido legend {
+    color: #A3342B;
+}
+
+.nota-estrelas {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.nota-estrelas input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.campo-nota .nota-estrelas label {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    color: #C9D3E0;
     cursor: pointer;
-    transition: 0.3s;
+    transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.botao-avaliacao:hover {
-    background-color: #A9C6E8;
-    color: #294F91;
+.campo-nota .nota-estrelas label:hover {
+    transform: scale(1.12);
 }
 
-#mensagemAvaliacao {
-    font-size: 12px;
-    margin-top: 12px;
-    color: #294F91;
+.nota-estrelas input:checked ~ label,
+.nota-estrelas label:hover,
+.nota-estrelas label:hover ~ label {
+    color: #D9A441;
 }
+
+.nota-estrelas input:focus-visible + label {
+    outline: 2px solid #294F91;
+    border-radius: 4px;
+}
+
+/* Botão e mensagem */
+
+.form-rodape {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.comentarios-form button {
+    padding: 12px 28px;
+    font-size: 14px;
+    color: #FFFFFF;
+    background: #294F91;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.comentarios-form button:hover {
+    background: #1B3A70;
+    transform: translateY(-1px);
+}
+
+.comentarios-form button:focus-visible {
+    outline: 3px solid #A9C6E8;
+    outline-offset: 3px;
+}
+
+.form-mensagem {
+    min-height: 1.2em;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1B6B3A;
+}
+
+.form-mensagem.erro {
+    color: #A3342B;
+}
+
+/* estrela vazia nos cards de comentários novos (nota menor que 5) */
+.avaliacao-estrelas .vazia {
+    color: #d5dde8;
+}
+
+/* celular */
+@media (max-width: 860px) {
+    .comentarios-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-campos {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .form-lateral {
+        padding: 26px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campo input,
+    .campo textarea,
+    .comentarios-form button,
+    .campo-nota .nota-estrelas label {
+        transition: none;
+    }
+}
+
 
 /* RESPONSIVIDADE */
 
@@ -865,163 +1027,174 @@ body {
         height: 29px;
         font-size: 12px;
     }
-
-    .formulario-avaliacao {
-        padding: 22px 18px;
-    }
-
-    .formulario-campos {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
 }
 
 
-/* RODAPÉ */
+
+/* =========================
+   RODAPÉ JOIVI
+========================= */
+
 .rodape {
     width: 100%;
-    background-color: #07203E;
-    color: #FFFFFF;
-    margin-top: 24px;
+    background-color: #0b243e;
+    color: #ffffff;
+    padding: 55px 7% 30px;
+    box-sizing: border-box;
 }
 
 .rodape-conteudo {
-    max-width: 1160px;
+    max-width: 1340px;
     margin: 0 auto;
-    padding: 36px 28px;
+
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 24px;
+    grid-template-columns: 1fr 1.1fr 0.8fr 1.4fr 1.2fr;
+    align-items: start;
+    gap: 35px;
 }
 
-.rodape-colunas {
+/* COLUNAS */
+
+.rodape-coluna {
     display: flex;
-    gap: 36px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
 }
 
-.rodape-coluna h4,
-.rodape-categorias h4 {
-    margin-bottom: 8px;
-    font-size: 16px;
-    font-weight: normal;
+.rodape-coluna h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 0 0 7px;
 }
 
-.rodape-coluna a,
-.rodape-categorias a {
-    color: #D8E2EE;
+.rodape-coluna a {
+    color: #ffffff;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 13px;
+    transition: opacity 0.3s ease;
 }
 
-.rodape-coluna a:hover,
-.rodape-categorias a:hover {
-    color: #FFFFFF;
+.rodape-coluna a:hover {
+    opacity: 0.65;
 }
+
+/* LOGO CENTRALIZADA */
+
+.rodape-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 52px;
+}
+
+.rodape-logo .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #f9fbfd;
+    text-decoration: none;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.rodape-logo .logo-flor {
+    width: 65px;
+    height: 40px;
+    object-fit: contain;
+    margin: 0 -24px;
+}
+
+/* INSTAGRAM */
 
 .rodape-social {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
 }
 
 .rodape-social svg {
-    width: 15px;
-    height: 15px;
+    width: 30px;
+    height: 30px;
 }
 
-.rodape-logo {
-    display: inline-flex;
-    align-items: center;
-    font-size: 32px;
-    letter-spacing: 1px;
+/* PAGAMENTOS */
+
+.rodape-pagamento {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-.rodape-flor {
-    width: 28px;
-    height: 44px;
-    object-fit: contain;
-    margin: 0 -8px;
-    transform: translateY(-2px);
+.rodape-selo {
+    border: 1px solid #68798c;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
 }
 
-.rodape-categorias {
-    justify-self: end;
+/* INFORMAÇÕES INFERIORES */
+
+.rodape-base {
+    max-width: 1340px;
+    margin: -115px auto 0;
+    padding-top: 20px;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+
+    border-top: 1px solid #34495d;
+    max-width: 270px;
+    margin-right: max(7%, calc((100% - 1340px) / 2));
 }
 
-.rodape-categorias-grid {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    gap: 4px 20px;
+.rodape-base p {
+    font-size: 12px;
+    white-space: nowrap;
 }
 
 /* RESPONSIVIDADE */
-@media (max-width: 1024px) {
-    .produtos-destaque,
-    .produtos-cards,
-    .comentarios-lista {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-    }
 
-    .carrossel {
-        height: 290px;
-    }
-}
-
-@media (max-width: 768px) {
-    .row {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    .row:first-child .media-block {
-        order: -1;
-    }
-
-    .linha-email-nota {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
+@media (max-width: 900px) {
     .rodape-conteudo {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
     }
 
-    .rodape-colunas {
-        justify-content: center;
+    .rodape-logo {
+        padding-top: 0;
+        justify-content: flex-start;
     }
 
-    .rodape-categorias {
-        justify-self: center;
+    .rodape-base {
+        margin: 35px 0 0;
+        max-width: 100%;
+        justify-content: flex-start;
     }
 }
 
-@media (max-width: 600px) {
-    .topo {
+@media (max-width: 500px) {
+    .rodape-conteudo {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 15px;
+    }
+
+    .rodape-coluna h4 {
+        font-size: 23px;
+    }
+
+    .rodape-coluna a {
+        font-size: 11px;
+    }
+
+    .rodape-base {
         flex-wrap: wrap;
-    }
-
-    .pesquisa {
-        order: 3;
-        width: 100%;
-    }
-
-    .produtos-destaque,
-    .produtos-cards,
-    .comentarios-lista {
-        grid-template-columns: 1fr;
-    }
-
-    .banner-principal {
-        height: 260px;
-    }
-
-    .carrossel {
-        height: 190px;
+        gap: 10px;
     }
 }
-
-
