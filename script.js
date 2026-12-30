@@ -1,9 +1,15 @@
+
+/* =====================================
+   CARROSSEL PRINCIPAL
+===================================== */
+
 let slideAtual = 0;
 
 const slides = document.querySelectorAll(".slide");
 const pontos = document.querySelectorAll(".ponto");
 
 function mostrarSlide(indice) {
+
     if (slides.length === 0) return;
 
     slideAtual = (indice + slides.length) % slides.length;
@@ -25,9 +31,7 @@ function irParaSlide(indice) {
     mostrarSlide(indice);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    mostrarSlide(0);
-});
+mostrarSlide(0);
 
 
 /* =====================================
@@ -43,12 +47,20 @@ const botaoProximo = document.querySelector(".proxima-avaliacao");
 let indiceAvaliacao = 0;
 
 function quantidadeVisivel() {
-    return window.innerWidth <= 768 ? 1 : 3;
+
+    if (window.innerWidth <= 768) {
+        return 1;
+    }
+
+    return 3;
 }
 
 function atualizarCarrossel() {
 
+    if (!trilhoAvaliacoes || !paginacaoAvaliacoes) return;
+
     const cards = trilhoAvaliacoes.querySelectorAll(".avaliacao-card");
+
     const visiveis = quantidadeVisivel();
 
     const limite = Math.max(0, cards.length - visiveis);
@@ -59,7 +71,8 @@ function atualizarCarrossel() {
 
     if (!card) return;
 
-    const larguraCard = card.offsetWidth;
+    const larguraCard = card.getBoundingClientRect().width;
+
     const espacamento = 15;
 
     trilhoAvaliacoes.style.transform =
@@ -71,82 +84,340 @@ function atualizarCarrossel() {
 
         const ponto = document.createElement("button");
 
+        ponto.type = "button";
+
         ponto.classList.add("ponto-avaliacao");
+
+        ponto.setAttribute("aria-label", `Ir para avaliação ${i + 1}`);
 
         if (i === indiceAvaliacao) {
             ponto.classList.add("ativo");
         }
 
         ponto.addEventListener("click", () => {
+
             indiceAvaliacao = i;
+
             atualizarCarrossel();
+
         });
 
         paginacaoAvaliacoes.appendChild(ponto);
     }
+
+    if (botaoAnterior) {
+        botaoAnterior.disabled = limite === 0;
+    }
+
+    if (botaoProximo) {
+        botaoProximo.disabled = limite === 0;
+    }
 }
 
-botaoAnterior.addEventListener("click", () => {
 
-    const limite = Math.max(
-        0,
-        trilhoAvaliacoes.children.length - quantidadeVisivel()
-    );
+/* BOTÃO ANTERIOR */
 
-    indiceAvaliacao =
-        indiceAvaliacao > 0 ? indiceAvaliacao - 1 : limite;
+if (botaoAnterior) {
 
-    atualizarCarrossel();
-});
+    botaoAnterior.addEventListener("click", () => {
 
-botaoProximo.addEventListener("click", () => {
+        const limite = Math.max(
+            0,
+            trilhoAvaliacoes.children.length - quantidadeVisivel()
+        );
 
-    const limite = Math.max(
-        0,
-        trilhoAvaliacoes.children.length - quantidadeVisivel()
-    );
+        indiceAvaliacao =
+            indiceAvaliacao > 0 ? indiceAvaliacao - 1 : limite;
 
-    indiceAvaliacao =
-        indiceAvaliacao < limite ? indiceAvaliacao + 1 : 0;
+        atualizarCarrossel();
 
-    atualizarCarrossel();
-});
+    });
+
+}
+
+
+/* BOTÃO PRÓXIMO */
+
+if (botaoProximo) {
+
+    botaoProximo.addEventListener("click", () => {
+
+        const limite = Math.max(
+            0,
+            trilhoAvaliacoes.children.length - quantidadeVisivel()
+        );
+
+        indiceAvaliacao =
+            indiceAvaliacao < limite ? indiceAvaliacao + 1 : 0;
+
+        atualizarCarrossel();
+
+    });
+
+}
+
+
+/* ATUALIZAR AO REDIMENSIONAR */
 
 window.addEventListener("resize", atualizarCarrossel);
+
+
+/* =====================================
+   FORMULÁRIO DE AVALIAÇÕES
+===================================== */
+
+const formulario = document.getElementById("form-comentario");
+
+const campoNome = document.getElementById("comentario-nome");
+
+const campoEmail = document.getElementById("comentario-email");
+
+const campoTexto = document.getElementById("comentario-texto");
+
+const contador = document.getElementById("comentario-contador");
+
+const mensagem = document.getElementById("form-mensagem");
+
+const campoNota = document.querySelector(".campo-nota");
+
+const resumoAvaliacoes = document.getElementById("avaliacoesResumo");
+
+
+/* CONTADOR DE CARACTERES */
+
+if (campoTexto && contador) {
+
+    campoTexto.addEventListener("input", () => {
+
+        const quantidade = campoTexto.value.length;
+
+        contador.textContent = `${quantidade}/200`;
+
+        contador.classList.toggle("limite", quantidade >= 180);
+
+    });
+
+}
 
 
 /* =====================================
    SELEÇÃO DE ESTRELAS
 ===================================== */
 
-let notaSelecionada = 0;
-
 const estrelas = document.querySelectorAll(
-    "#selecaoEstrelas button"
+    '.nota-estrelas input[name="nota"]'
 );
+
+let notaSelecionada = 0;
 
 estrelas.forEach((estrela) => {
 
-    estrela.addEventListener("click", () => {
+    estrela.addEventListener("change", () => {
 
-        notaSelecionada = Number(estrela.dataset.nota);
+        notaSelecionada = Number(estrela.value);
 
-        atualizarEstrelas();
+        if (campoNota) {
+            campoNota.classList.remove("invalido");
+        }
 
     });
 
 });
 
-function atualizarEstrelas() {
 
-    estrelas.forEach((estrela) => {
+/* =====================================
+   ATUALIZAR RESUMO DAS AVALIAÇÕES
+===================================== */
 
-        const nota = Number(estrela.dataset.nota);
+function atualizarResumo() {
 
-        estrela.classList.toggle(
-            "selecionada",
-            nota <= notaSelecionada
+    if (!trilhoAvaliacoes || !resumoAvaliacoes) return;
+
+    const cards = trilhoAvaliacoes.querySelectorAll(".avaliacao-card");
+
+    let soma = 0;
+
+    cards.forEach((card) => {
+
+        const nota = Number(card.dataset.nota || 5);
+
+        soma += nota;
+
+    });
+
+    const quantidade = cards.length;
+
+    const media = quantidade > 0 ? soma / quantidade : 0;
+
+    resumoAvaliacoes.textContent =
+        `★ ${media.toFixed(1).replace(".", ",")} · ${quantidade} avaliações`;
+
+}
+
+
+/* =====================================
+   ENVIAR NOVA AVALIAÇÃO
+===================================== */
+
+if (formulario) {
+
+    formulario.addEventListener("submit", (evento) => {
+
+        evento.preventDefault();
+
+        const nome = campoNome.value.trim();
+
+        const email = campoEmail.value.trim();
+
+        const comentario = campoTexto.value.trim();
+
+        mensagem.textContent = "";
+
+        mensagem.classList.remove("erro");
+
+        /* VALIDAR NOME */
+
+        if (nome.length < 2) {
+
+            mensagem.textContent = "Informe seu nome corretamente.";
+
+            mensagem.classList.add("erro");
+
+            campoNome.focus();
+
+            return;
+
+        }
+
+        /* VALIDAR E-MAIL */
+
+        const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!emailValido) {
+
+            mensagem.textContent = "Informe um e-mail válido.";
+
+            mensagem.classList.add("erro");
+
+            campoEmail.focus();
+
+            return;
+
+        }
+
+        /* VALIDAR NOTA */
+
+        if (notaSelecionada === 0) {
+
+            mensagem.textContent = "Por favor, selecione uma nota.";
+
+            mensagem.classList.add("erro");
+
+            if (campoNota) {
+                campoNota.classList.add("invalido");
+            }
+
+            return;
+
+        }
+
+        /* VALIDAR COMENTÁRIO */
+
+        if (comentario.length < 3) {
+
+            mensagem.textContent = "Escreva um comentário antes de enviar.";
+
+            mensagem.classList.add("erro");
+
+            campoTexto.focus();
+
+            return;
+
+        }
+
+        /* CRIAR NOVO CARD */
+
+        const novaAvaliacao = document.createElement("div");
+
+        novaAvaliacao.classList.add("avaliacao-card");
+
+        novaAvaliacao.dataset.nota = notaSelecionada;
+
+        /* ESTRELAS */
+
+        const estrelasElemento = document.createElement("div");
+
+        estrelasElemento.classList.add("avaliacao-estrelas");
+
+        estrelasElemento.textContent =
+            "★".repeat(notaSelecionada) +
+            "☆".repeat(5 - notaSelecionada);
+
+        /* COMENTÁRIO */
+
+        const comentarioElemento = document.createElement("p");
+
+        comentarioElemento.textContent = comentario;
+
+        /* CLIENTE */
+
+        const cliente = document.createElement("div");
+
+        cliente.classList.add("avaliacao-cliente");
+
+        const inicial = document.createElement("span");
+
+        inicial.classList.add("cliente-inicial");
+
+        inicial.textContent = nome.charAt(0).toUpperCase();
+
+        const nomeElemento = document.createElement("strong");
+
+        nomeElemento.textContent = nome;
+
+        cliente.appendChild(inicial);
+
+        cliente.appendChild(nomeElemento);
+
+        /* MONTAR CARD */
+
+        novaAvaliacao.appendChild(estrelasElemento);
+
+        novaAvaliacao.appendChild(comentarioElemento);
+
+        novaAvaliacao.appendChild(cliente);
+
+        trilhoAvaliacoes.appendChild(novaAvaliacao);
+
+        /* ATUALIZAR CARROSSEL */
+
+        indiceAvaliacao = Math.max(
+            0,
+            trilhoAvaliacoes.children.length - quantidadeVisivel()
         );
+
+        atualizarCarrossel();
+
+        atualizarResumo();
+
+        /* LIMPAR FORMULÁRIO */
+
+        formulario.reset();
+
+        notaSelecionada = 0;
+
+        contador.textContent = "0/200";
+
+        contador.classList.remove("limite");
+
+        if (campoNota) {
+            campoNota.classList.remove("invalido");
+        }
+
+        /* MENSAGEM DE SUCESSO */
+
+        mensagem.textContent =
+            "Sua avaliação foi adicionada com sucesso!";
 
     });
 
@@ -154,90 +425,9 @@ function atualizarEstrelas() {
 
 
 /* =====================================
-   CONTADOR DE CARACTERES
+   INICIALIZAÇÃO
 ===================================== */
-
-const textoAvaliacao = document.getElementById("textoAvaliacao");
-const contadorAvaliacao = document.getElementById("contadorAvaliacao");
-
-textoAvaliacao.addEventListener("input", () => {
-
-    contadorAvaliacao.textContent = textoAvaliacao.value.length;
-
-});
-
-
-/* =====================================
-   ENVIAR AVALIAÇÃO
-===================================== */
-
-const formularioAvaliacao = document.getElementById("formAvaliacao");
-const mensagemAvaliacao = document.getElementById("mensagemAvaliacao");
-
-formularioAvaliacao.addEventListener("submit", (evento) => {
-
-    evento.preventDefault();
-
-    const nome = document.getElementById("nomeAvaliacao").value.trim();
-    const comentario = textoAvaliacao.value.trim();
-
-    if (notaSelecionada === 0) {
-
-        mensagemAvaliacao.textContent = "Por favor, selecione uma nota.";
-        return;
-
-    }
-
-    const novaAvaliacao = document.createElement("div");
-
-    novaAvaliacao.classList.add("avaliacao-card");
-
-    const estrelasTexto = "★".repeat(notaSelecionada);
-
-    const inicial = nome.charAt(0).toUpperCase();
-
-    const nomeSeguro = document.createElement("strong");
-    nomeSeguro.textContent = nome;
-
-    const comentarioSeguro = document.createElement("p");
-    comentarioSeguro.textContent = comentario;
-
-    const estrelasElemento = document.createElement("div");
-    estrelasElemento.classList.add("avaliacao-estrelas");
-    estrelasElemento.textContent = estrelasTexto;
-
-    const cliente = document.createElement("div");
-    cliente.classList.add("avaliacao-cliente");
-
-    const circulo = document.createElement("span");
-    circulo.classList.add("cliente-inicial");
-    circulo.textContent = inicial;
-
-    cliente.appendChild(circulo);
-    cliente.appendChild(nomeSeguro);
-
-    novaAvaliacao.appendChild(estrelasElemento);
-    novaAvaliacao.appendChild(comentarioSeguro);
-    novaAvaliacao.appendChild(cliente);
-
-    trilhoAvaliacoes.appendChild(novaAvaliacao);
-
-    indiceAvaliacao = trilhoAvaliacoes.children.length - quantidadeVisivel();
-
-    atualizarCarrossel();
-
-    formularioAvaliacao.reset();
-
-    notaSelecionada = 0;
-    atualizarEstrelas();
-
-    contadorAvaliacao.textContent = "0";
-
-    mensagemAvaliacao.textContent = "Sua avaliação foi adicionada com sucesso!";
-
-});
-
-
-/* INICIALIZAÇÃO */
 
 atualizarCarrossel();
+
+atualizarResumo();
