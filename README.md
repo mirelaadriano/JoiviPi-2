@@ -2,6 +2,10 @@
 
 Uma vitrine de joias feita com HTML, CSS e JavaScript.
 
+# Visualização da página 
+
+Para visualizar o site, clique no link: https://joivipi-2.vercel.app/?#
+
 ## Estrutura
 
 - `index.html`: estrutura da página.
